@@ -27,10 +27,7 @@ export async function createClient() {
                             cookie.options
                         );
                     }
-                } catch {
-                    // Server Components cannot write cookies.
-                    // Session refresh is handled by the proxy.
-                }
+                } catch {}
             }
         }
     });
