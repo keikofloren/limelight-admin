@@ -25,3 +25,13 @@ export async function requireMember() {
 
     return data;
 }
+
+export async function requireExco() {
+    const member = await requireMember();
+
+    if (member.organisation_role !== "exco") {
+        redirect("/forbidden");
+    }
+
+    return member;
+}
