@@ -1,10 +1,10 @@
-import { requireUser } from "@/lib/auth/session";
+import { requireMember } from "@/lib/auth/member";
 
 export default async function DashboardPage() {
-    await requireUser();
+    const member = await requireMember();
     return (
         <div className="space-y-4">
-            
+            <h1 className="text-2xl font-bold">Welcome, {member.full_name}!</h1>
         </div>
     );
 }
