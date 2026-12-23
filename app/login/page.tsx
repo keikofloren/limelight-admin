@@ -3,20 +3,23 @@
 import { createClient } from "@/lib/supabase/client";
 import Image from "next/image";
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 
-export default function LoginPage() {
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState("");
-    const [currentImage, setCurrentImage] = useState(0);
-    const images = [
+const images = [
         "/images/login-background-1.jpg",
         "/images/login-background-2.jpg",
         "/images/login-background-3.jpg",
         "/images/login-background-4.jpg",
         "/images/login-background-5.jpg"
     ];
+
+export default function LoginPage() {
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [loading, setLoading] = useState(false);
+    const router = useRouter();
+    const [error, setError] = useState("");
+    const [currentImage, setCurrentImage] = useState(0);
 
     useEffect(() => {
             const interval = setInterval(() => {
@@ -44,6 +47,7 @@ export default function LoginPage() {
                 setError("Invalid email or password");
                 return
             }
+            router.replace("/dashboard");
             console.log("Authentication successful");
         } catch {
             setError("Something went wrong. Please try again.");
