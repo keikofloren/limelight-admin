@@ -1,5 +1,4 @@
-import Header from "@/components/layout/Header";
-import Sidebar from "@/components/layout/Sidebar";
+import WorkspaceShell from "@/components/layout/WorkspaceShell";
 import { Toaster } from "sonner";
 
 export default function WorkspaceLayout({
@@ -8,20 +7,17 @@ export default function WorkspaceLayout({
     children: React.ReactNode;
 }) {
     return (
-        <div className="flex min-h-dvh">
-            <Sidebar />
-            <div className="flex-1 flex min-w-0 flex-col">
-                <Header />
-                <main>
-                    {children}
-                </main>
-            </div>
+        <>
+            <WorkspaceShell>
+                {children}
+            </WorkspaceShell>
+
             <Toaster
                 position="bottom-right"
                 theme="light"
                 richColors
                 closeButton
             />
-        </div>
-    )
+        </>
+    );
 }

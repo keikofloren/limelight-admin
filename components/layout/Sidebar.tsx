@@ -5,7 +5,11 @@ import Image from "next/image";
 
 import Link from "next/link";
 
-export default function Sidebar() {
+export default function Sidebar({
+    onNavigate,
+}: {
+    onNavigate: () => void;
+}) {
     const organisationLinks = [
         { label: "Dashboard", href: "/dashboard" },
         { label: "Productions", href: "/productions" },
@@ -16,7 +20,7 @@ export default function Sidebar() {
     const pathname = usePathname();
 
     return (
-        <aside className="w-64 h-screen bg-brand-brown text-white p-4">
+        <aside className="w-full md:w-64 md:min-h-dvh bg-brand-brown text-brand-ivory flex flex-col p-4">
             <Image
                 src="/images/limelight-logo.png"
                 alt="Limelight Musicals"
@@ -30,6 +34,7 @@ export default function Sidebar() {
                         <li key={link.label}>
                             <Link
                                 href={link.href}
+                                onClick={onNavigate}
                                 className={`block px-3 py-2 rounded-lg transition-colors ${
                                     pathname === link.href
                                         ? "bg-background text-brand-brown font-semibold"
