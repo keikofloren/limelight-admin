@@ -20,7 +20,7 @@ export default function Sidebar({
     const pathname = usePathname();
 
     return (
-        <aside className="w-full md:w-64 md:min-h-dvh bg-brand-brown text-brand-ivory flex flex-col p-4">
+        <aside className="w-full md:w-64 md:min-h-dvh bg-brand-brown text-brand-ivory flex flex-col pt-4">
             <Image
                 src="/images/limelight-logo.png"
                 alt="Limelight Musicals"
@@ -28,6 +28,9 @@ export default function Sidebar({
                 height={48}
                 className="mx-auto w-3/4 max-w-82 h-auto m-5"
             />
+            <h2 className="font-serif text-sm text-background text-center mb-8">
+                Production Management
+            </h2>
             <nav>
                 <ul className="list-none space-y-1">
                     {organisationLinks.map((link) => (
