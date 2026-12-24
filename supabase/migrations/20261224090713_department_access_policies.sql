@@ -68,7 +68,7 @@ GRANT INSERT (
 ON TABLE public.departments
 TO authenticated;
 
-CREATE POLICY "Exco and managers can create departments"
+CREATE POLICY "Managers can create departments"
 ON public.departments
 FOR INSERT
 TO authenticated
@@ -81,7 +81,7 @@ GRANT UPDATE (name)
 ON TABLE public.departments
 TO authenticated;
 
-CREATE POLICY "Exco and managers can update departments"
+CREATE POLICY "Managers can update departments"
 ON public.departments
 FOR UPDATE
 TO authenticated
@@ -99,7 +99,7 @@ GRANT INSERT (
 ON TABLE public.department_members
 TO authenticated;
 
-CREATE POLICY "Exco managers and heads can add department members"
+CREATE POLICY "Managers and heads can add department members"
 ON public.department_members
 FOR INSERT
 TO authenticated
@@ -116,7 +116,7 @@ GRANT UPDATE (role)
 ON TABLE public.department_members
 TO authenticated;
 
-CREATE POLICY "Exco and managers can update department roles"
+CREATE POLICY "Managers can update department roles"
 ON public.department_members
 FOR UPDATE
 TO authenticated
@@ -128,7 +128,7 @@ USING (
 GRANT DELETE ON TABLE public.department_members
 TO authenticated;
 
-CREATE POLICY "Exco managers and heads can remove department members"
+CREATE POLICY "Managers and heads can remove department members"
 ON public.department_members
 FOR DELETE
 TO authenticated
