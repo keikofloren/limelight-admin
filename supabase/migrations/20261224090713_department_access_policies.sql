@@ -60,3 +60,83 @@ USING (
     (SELECT private.is_exco())
     OR private.is_production_member(production_id)
 );
+
+GRANT INSERT (
+    production_id,
+    name
+)
+ON TABLE public.departments
+TO authenticated;
+
+CREATE POLICY "Exco and managers can create departments"
+ON public.departments
+FOR INSERT
+TO authenticated
+WITH CHECK (
+    (SELECT private.is_exco())
+    OR private.is_production_manager(production_id)
+);
+
+GRANT UPDATE (name)
+ON TABLE public.departments
+TO authenticated;
+
+CREATE POLICY "Exco and managers can update departments"
+ON public.departments
+FOR UPDATE
+TO authenticated
+USING (
+    (SELECT private.is_exco())
+    OR private.is_production_manager(production_id)
+);
+
+GRANT INSERT (
+    department_id,
+    production_id,
+    member_id,
+    role
+)
+ON TABLE public.department_members
+TO authenticated;
+
+CREATE POLICY "Exco managers and heads can add department members"
+ON public.department_members
+FOR INSERT
+TO authenticated
+WITH CHECK (
+    (SELECT private.is_exco())
+    OR private.is_production_manager(production_id)
+    OR (
+        private.is_department_head(department_id)
+        AND role = 'member'
+    )
+);
+
+GRANT UPDATE (role)
+ON TABLE public.department_members
+TO authenticated;
+
+CREATE POLICY "Exco and managers can update department roles"
+ON public.department_members
+FOR UPDATE
+TO authenticated
+USING (
+    (SELECT private.is_exco())
+    OR private.is_production_manager(production_id)
+);
+
+GRANT DELETE ON TABLE public.department_members
+TO authenticated;
+
+CREATE POLICY "Exco managers and heads can remove department members"
+ON public.department_members
+FOR DELETE
+TO authenticated
+USING (
+    (SELECT private.is_exco())
+    OR private.is_production_manager(production_id)
+    OR (
+        private.is_department_head(department_id)
+        AND role = 'member'
+    )
+);
